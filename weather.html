@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            color: white;
+            background:
+                radial-gradient(circle at top left, #353b83, transparent 45%),
+                radial-gradient(circle at bottom right, #542d83, transparent 45%),
+                #101326;
+        }
+
+        .app {
+            width: 100%;
+            max-width: 430px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 22px;
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .heading h1 {
+            font-size: 27px;
+            font-weight: 700;
+        }
+
+        .heading p {
+            margin-top: 5px;
+            color: #b9bdd5;
+            font-size: 13px;
+        }
+
+        .search {
+            display: flex;
+            gap: 9px;
+            margin-bottom: 15px;
+        }
+
+        .search input {
+            width: 100%;
+            min-width: 0;
+            padding: 12px 14px;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 11px;
+            outline: none;
+            color: white;
+            background: rgba(255,255,255,0.08);
+            font-size: 14px;
+        }
+
+        .search input::placeholder {
+            color: #a6aac4;
+        }
+
+        .search input:focus {
+            border-color: #9294ff;
+            box-shadow: 0 0 0 3px rgba(146,148,255,0.15);
+        }
+
+        .search button {
+            padding: 0 18px;
+            border: none;
+            border-radius: 11px;
+            color: white;
+            background: linear-gradient(135deg, #7779ff, #a45bff);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .search button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(130,100,255,0.3);
+        }
+
+        .search button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .city {
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        .city h2 {
+            font-size: 22px;
+        }
+
+        .city p {
+            margin-top: 4px;
+            font-size: 13px;
+            color: #b9bdd5;
+        }
+
+        .status {
+            text-align: center;
+            color: #c5c8e0;
+            font-size: 12px;
+            margin-bottom: 12px;
+            min-height: 15px;
+        }
+
+        .results {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 11px;
+        }
+
+        .weather-card {
+            padding: 16px 10px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 16px;
+            background: rgba(255,255,255,0.07);
+            transition: 0.3s;
+        }
+
+        .weather-card:hover {
+            transform: translateY(-3px);
+            background: rgba(255,255,255,0.12);
+        }
+
+        .weather-card .icon {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .weather-card h3 {
+            font-size: 12px;
+            color: #b9bdd5;
+            font-weight: 500;
+            margin-bottom: 7px;
+        }
+
+        .weather-card h1 {
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        .unit {
+            font-size: 12px;
+            color: #b9bdd5;
+        }
+
+        .footer {
+            text-align: center;
+            color: #9297b5;
+            font-size: 11px;
+            margin-top: 17px;
+        }
+
+        @media (max-width: 380px) {
+            .app {
+                padding: 20px 15px;
+            }
+
+            .weather-card h1 {
+                font-size: 20px;
+            }
+
+            .search button {
+                padding: 0 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app">
+
+        <div class="heading">
+            <h1>🌤 Weather App</h1>
+            <p>Check the weather anywhere in the world</p>
+        </div>
+
+        <div class="search">
+            <input type="text" id="lol"
+                placeholder="Enter city name..."
+                onkeydown="if(event.key === 'Enter') idk()">
+
+            <button id="btn" onclick="idk()">Search</button>
+        </div>
+
+        <div class="city">
+            <h2 id="cityName">Welcome!</h2>
+            <p id="weatherDesc">Search for a city to see its weather</p>
+        </div>
+
+        <p class="status" id="status"></p>
+
+        <div class="results">
+
+            <div class="weather-card" id="hm">
+                <div class="icon">🌡️</div>
+                <h3>Temperature</h3>
+                <h1>-- <span class="unit">°C</span></h1>
+            </div>
+
+            <div class="weather-card" id="hmm">
+                <div class="icon">🌬️</div>
+                <h3>Pressure</h3>
+                <h1>-- <span class="unit">hPa</span></h1>
+            </div>
+
+            <div class="weather-card" id="feels">
+                <div class="icon">🌡️</div>
+                <h3>Feels Like</h3>
+                <h1>-- <span class="unit">°C</span></h1>
+            </div>
+
+            <div class="weather-card" id="humidity">
+                <div class="icon">💧</div>
+                <h3>Humidity</h3>
+                <h1>-- <span class="unit">%</span></h1>
+            </div>
+
+        </div>
+
+        <div class="footer">
+            Weather information powered by wttr.in
+        </div>
+
+    </div>
+
+</body>
+
+<script>
+
+    async function idk() {
+
+        let ello = document.getElementById('lol').value.trim()
+
+        let btn = document.getElementById('btn')
+        let status = document.getElementById('status')
+
+        if (ello === "") {
+            status.innerHTML = "Please enter a city name!"
+            return
+        }
+
+        try {
+
+            btn.disabled = true
+            btn.innerHTML = "Loading..."
+            status.innerHTML = "Getting weather information..."
+
+            let data = await fetch(`https://wttr.in/${encodeURIComponent(ello)}?format=j1`)
+
+            if (!data.ok) {
+                throw new Error("City not found")
+            }
+
+            let no = await data.json()
+
+            if (!no.current_condition || no.current_condition.length === 0) {
+                throw new Error("Weather information unavailable")
+            }
+
+            let weather = no.current_condition[0]
+
+            document.getElementById('cityName').innerHTML = ello
+
+            document.getElementById('weatherDesc').innerHTML =
+                weather.weatherDesc[0].value
+
+            document.getElementById('hm').innerHTML = `
+                <div class="icon">🌡️</div>
+                <h3>Temperature</h3>
+                <h1>${weather.temp_C} <span class="unit">°C</span></h1>
+            `
+
+            document.getElementById('hmm').innerHTML = `
+                <div class="icon">🌬️</div>
+                <h3>Pressure</h3>
+                <h1>${weather.pressure} <span class="unit">hPa</span></h1>
+            `
+
+            document.getElementById('feels').innerHTML = `
+                <div class="icon">🌡️</div>
+                <h3>Feels Like</h3>
+                <h1>${weather.FeelsLikeC} <span class="unit">°C</span></h1>
+            `
+
+            document.getElementById('humidity').innerHTML = `
+                <div class="icon">💧</div>
+                <h3>Humidity</h3>
+                <h1>${weather.humidity} <span class="unit">%</span></h1>
+            `
+
+            status.innerHTML = "Weather updated successfully!"
+
+        }
+
+        catch (error) {
+
+            status.innerHTML = "Unable to get weather. Check the city name and try again."
+
+            console.log(error.message)
+
+        }
+
+        finally {
+
+            btn.disabled = false
+            btn.innerHTML = "Search"
+
+        }
+
+    }
+
+</script>
+
+</html>
